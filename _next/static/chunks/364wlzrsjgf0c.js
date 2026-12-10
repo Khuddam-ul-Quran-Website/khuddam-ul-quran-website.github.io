@@ -1,0 +1,42 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,70827,e=>{"use strict";var t=e.i(43476),a=e.i(71645),i=e.i(89042),r=e.i(97209),o=e.i(1844),s=e.i(14532);let n=`precision mediump float;
+uniform vec2 uRes; uniform vec2 uWin; uniform vec2 uMouse; uniform float uEl,uH,uNight,uCell,uLamp,uStrength,uRot,uScale;
+float uW;
+float lattice(vec2 q){
+  vec2 f=fract(q)-.5; float d=length(f);
+  vec2 c=abs(fract(q)-.5)-.5; float dd=abs(c.x)+abs(c.y);
+  return max(1.-smoothstep(.36-uW,.36+uW,d), 1.-smoothstep(.13-uW,.13+uW,dd));
+}
+float archWindow(vec2 w){
+  float top=smoothstep(1.02,.9,length(vec2(w.x,max(w.y,0.)*1.1)));
+  float body=smoothstep(1.,.86,abs(w.x))*smoothstep(-1.,-.82,w.y);
+  return w.y>0.?top*smoothstep(1.,.86,abs(w.x)):body;
+}
+float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
+void main(){
+  vec2 px=gl_FragCoord.xy; vec2 uv=px/uRes;
+  float sEl=max(sin(uEl),0.);
+  vec2 c=vec2(uWin.x-.24*sin(uH),uWin.y+.16*(1.-sEl))*uRes;
+  vec2 p=(px-c)/uCell;
+  vec2 dir=normalize(vec2(sin(uH)*1.2,-.55-.6*sEl));
+  float stretch=mix(1.9,1.05,sEl);
+  vec2 q=p-dir*dot(p,dir)*(1.-1./stretch);
+  uW=mix(.11,.025,sEl)+.02;
+  float l=lattice(q)*archWindow(q/vec2(3.3,4.6));
+  vec3 lightCol=mix(vec3(1.,.86,.66),vec3(1.,.98,.93),smoothstep(.05,.6,sEl));
+  float shade=mix(.93,.95,sEl);
+  vec3 dayOut=mix(vec3(shade)*vec3(.97,.95,.93),lightCol,l*uStrength);
+  dayOut*=mix(1.,.94,smoothstep(.2,1.,length(uv-.5)));
+  dayOut+=(hash(px)-.5)*.02;
+  vec2 pn=(px-uWin*uRes)/uCell; float cr=cos(uRot),sr=sin(uRot); pn=mat2(cr,-sr,sr,cr)*pn; uW=.06;
+  float glow=lattice(pn)*archWindow(pn/vec2(3.3,4.6));
+  vec3 nightOut=vec3(1.,.68,.32)*glow*.34+vec3(1.,.6,.25)*.07*smoothstep(.55,0.,length(uv-uWin));
+  // The cursor lamp, matched to the site-wide one in Cursor.tsx: 44 px lattice fixed to the wall, a 260 px pool,
+  // full strength to 55% of the radius then fading out. Shadow by day, warm light after dark (15 Nov 2026).
+  float r=length(px-uMouse)/(260.*uScale); uW=.03;
+  float pat=lattice(px/(44.*uScale));
+  float wd=uLamp*(r<.55?mix(.11,.05,r/.55):mix(.05,0.,clamp((r-.55)/.45,0.,1.)));
+  float wn=uLamp*(r<.55?mix(.32,.12,r/.55):mix(.12,0.,clamp((r-.55)/.45,0.,1.)));
+  dayOut=mix(dayOut,vec3(.231,.165,.071),wd*pat);
+  nightOut=mix(nightOut,vec3(1.,.70,.35),wn*pat)+vec3(1.,.67,.31)*.10*uLamp*max(0.,1.-r);
+  gl_FragColor=vec4(mix(dayOut,nightOut,uNight),1.);
+}`;e.s(["default",0,function({mode:e="day",desktopOnly:l=!1}){let u=(0,a.useRef)(null);return(0,a.useEffect)(()=>{let t=u.current,a=t.parentElement;if(l&&matchMedia("(max-width: 899px), (pointer: coarse)").matches)return;let s=new Date,c=(0,r.C)(s,i.t.lat,i.t.lng,i.t.tz),m=(0,r.B)(s,i.t.lng,i.t.tz),h=c.sunrise+.5,d=c.maghrib-.5,p=matchMedia("(prefers-reduced-motion: reduce)").matches,f=matchMedia("(max-width: 760px)").matches,g=matchMedia("(pointer: fine)").matches,v=t.getContext("webgl",{premultipliedAlpha:!1,antialias:!1,alpha:!0});if(!v)return;let x=(e,t)=>{let a=v.createShader(e);return v.shaderSource(a,t),v.compileShader(a),a},_=v.createProgram();v.attachShader(_,x(v.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}")),v.attachShader(_,x(v.FRAGMENT_SHADER,n)),v.linkProgram(_);let P=()=>{},G=!1,y=0,b=v.getExtension("KHR_parallel_shader_compile"),w=()=>{let s,n,l,u,c,x,y,b,w,R,E,A,T,M,C,S,H,O,W,L,N,k;G||(v.useProgram(_),v.bindBuffer(v.ARRAY_BUFFER,v.createBuffer()),v.bufferData(v.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),v.STATIC_DRAW),s=v.getAttribLocation(_,"p"),v.enableVertexAttribArray(s),v.vertexAttribPointer(s,2,v.FLOAT,!1,0,0),n=Object.fromEntries(["uRes","uWin","uMouse","uEl","uH","uNight","uCell","uLamp","uStrength","uRot","uScale"].map(e=>[e,v.getUniformLocation(_,e)])),l=1,u=h,c=0,x=!0,y=!1,b={x:-9999,y:-9999,on:!1},w={x:-9999,y:-9999},R=()=>{},E=()=>{l=Math.min(devicePixelRatio,1.5)*(f?.5:.6);let e=Math.round(a.clientWidth*l),i=Math.round(a.clientHeight*l);(e!==t.width||i!==t.height)&&(t.width=e,t.height=i,v.viewport(0,0,t.width,t.height),x=!0,R())},A=0,T=0,M=0,C=!0,S=()=>{let s;c=0;let g=h+(d-h)*(A=Math.min(1,Math.max(0,(innerHeight-(s=a.getBoundingClientRect()).top)/(innerHeight+s.height))));C&&(u=g,T=A,C=!1),u=p?g:u+(g-u)*.2,T=p?A:T+(A-T)*.2;let _=a.clientHeight;M=!M||p?_:M+(_-M)*.12;let P=(0,r.H)(u,i.t.lat,m),G="night"===e||(0,o.d)()?1:0;v.uniform2f(n.uRes,t.width,t.height);let R="night"===e?f?.92:.84:(f?.95:.9)-T*(f?.35:.5),E="night"===e?.62-.12*T:.5+(T-.5)*.2;v.uniform2f(n.uWin,G?R:f?.92:.84,1-(1-E)*M/_),v.uniform1f(n.uRot,G?(T-.5)*.35:0),v.uniform1f(n.uStrength,f?.5:.62),v.uniform1f(n.uEl,P.el),v.uniform1f(n.uH,Math.max(-1.4,Math.min(1.4,P.H))),v.uniform1f(n.uNight,G),w.x<-9e3?(w.x=b.x,w.y=b.y):(w.x+=(b.x-w.x)*.08,w.y+=(b.y-w.y)*.08),v.uniform2f(n.uMouse,w.x*l,(a.clientHeight-w.y)*l),v.uniform1f(n.uScale,l),v.uniform1f(n.uLamp,+!!b.on),v.uniform1f(n.uCell,Math.max(30,Math.min(innerWidth,1500)*(f?.08:.045))*l),v.drawArrays(v.TRIANGLES,0,3),y&&(Math.abs(g-u)>.002||Math.abs(A-T)>5e-4||Math.abs(_-M)>.5||b.on&&Math.abs(b.x-w.x)+Math.abs(b.y-w.y)>.5||x)&&(x=!1,c=requestAnimationFrame(S))},H=()=>{y&&!c&&(c=requestAnimationFrame(S))},R=()=>{y&&(c&&(cancelAnimationFrame(c),c=0),S())},(O=new IntersectionObserver(([e])=>{let t=y;(y=e.isIntersecting)&&(t||(C=!0),x=!0,H())},{rootMargin:"400px 0px"})).observe(a),(W=new ResizeObserver(()=>{E(),H()})).observe(a),L=e=>{let t=a.getBoundingClientRect();b.x=e.clientX-t.left,b.y=e.clientY-t.top,b.on||(w.x=b.x,w.y=b.y),b.on=!0,x=!0,H()},N=()=>{b.on=!1,x=!0,H()},g&&!p&&(a.addEventListener("pointermove",L,{passive:!0}),a.addEventListener("pointerleave",N)),addEventListener("qa:theme",k=()=>{x=!0,H()}),addEventListener("scroll",H,{passive:!0}),E(),P=()=>{O.disconnect(),W.disconnect(),removeEventListener("scroll",H),a.removeEventListener("pointermove",L),a.removeEventListener("pointerleave",N),removeEventListener("qa:theme",k),c&&cancelAnimationFrame(c)})};if(b){let e=()=>{G||(v.getProgramParameter(_,b.COMPLETION_STATUS_KHR)?w():y=requestAnimationFrame(e))};e()}else w();return()=>{G=!0,cancelAnimationFrame(y),P()}},[e]),(0,t.jsx)("canvas",{ref:u,className:`${s.default.light} ${"night"===e?s.default.night:""} ${l?s.default.desktopOnly:""}`,"aria-hidden":"true"})}])},14532,e=>{e.v({desktopOnly:"haYyIG_desktopOnly",light:"haYyIG_light",night:"haYyIG_night"})},19564,e=>{"use strict";var t=e.i(43476),a=e.i(71645),i=e.i(58152);e.s(["default",0,function({value:e,label:r}){let[o,s]=(0,a.useState)(!1),n=async()=>{try{await navigator.clipboard.writeText(e)}catch{let t=document.createElement("textarea");t.value=e,document.body.appendChild(t),t.select();try{document.execCommand("copy")}finally{t.remove()}}s(!0),setTimeout(()=>s(!1),2e3)};return(0,t.jsxs)("button",{type:"button",className:i.default.copy,onClick:n,"data-done":o||void 0,"aria-label":`Copy ${r}`,children:[o?"Copied":"Copy",(0,t.jsx)("span",{className:"sr-only","aria-live":"polite",children:o?`${r} copied`:""})]})}])},58152,e=>{e.v({acts:"u2sP1G_acts",bank:"u2sP1G_bank",bankRow:"u2sP1G_bankRow",bankVal:"u2sP1G_bankVal",big:"u2sP1G_big",body:"u2sP1G_body",card:"u2sP1G_card",cell:"u2sP1G_cell",cellNum:"u2sP1G_cellNum",cellText:"u2sP1G_cellText",cellTitle:"u2sP1G_cellTitle",check:"u2sP1G_check",chips:"u2sP1G_chips",colHead:"u2sP1G_colHead",cols:"u2sP1G_cols",copy:"u2sP1G_copy",countdown:"u2sP1G_countdown",crumbs:"u2sP1G_crumbs",cta:"u2sP1G_cta",ctaText:"u2sP1G_ctaText",ctaTitle:"u2sP1G_ctaTitle",facts:"u2sP1G_facts",faq:"u2sP1G_faq",field:"u2sP1G_field",form:"u2sP1G_form",formGrid:"u2sP1G_formGrid",grid3:"u2sP1G_grid3",h1:"u2sP1G_h1",hero:"u2sP1G_hero",heroGrid:"u2sP1G_heroGrid",lede:"u2sP1G_lede",list:"u2sP1G_list",mediaBg:"u2sP1G_mediaBg",mediaHero:"u2sP1G_mediaHero",other:"u2sP1G_other",others:"u2sP1G_others",people:"u2sP1G_people",person:"u2sP1G_person",personImg:"u2sP1G_personImg",personName:"u2sP1G_personName",personRole:"u2sP1G_personRole",plate:"u2sP1G_plate",sectionHead:"u2sP1G_sectionHead",small:"u2sP1G_small",split:"u2sP1G_split",steps:"u2sP1G_steps",table:"u2sP1G_table",tag:"u2sP1G_tag",tier:"u2sP1G_tier",tierName:"u2sP1G_tierName",tierPrice:"u2sP1G_tierPrice",tierText:"u2sP1G_tierText",tiers:"u2sP1G_tiers",work:"u2sP1G_work"})}]);

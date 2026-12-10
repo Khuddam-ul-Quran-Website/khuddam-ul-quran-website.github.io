@@ -1,0 +1,108 @@
+# Old WordPress URLs (khuddam-ul-quran.com) to the new site, so no old link or Google result lands on a 404.
+# Source and reasoning: research/seo/old-site-urls.md (crawled 15 Nov 2026). 301 = moved for good.
+# /events/ and /services/ exist at the same paths on the new site and need no rule.
+
+/about /anjuman/ 301
+/about/ /anjuman/ 301
+/contact /centers/ 301
+/contact/ /centers/ 301
+/blog / 301
+/blog/ / 301
+/testimonials / 301
+/testimonials/ / 301
+/videos /#watch 301
+/videos/ /#watch 301
+/service/charity-donation-2 /support/ 301
+/service/charity-donation-2/ /support/ 301
+/service/funerals /services/ 301
+/service/funerals/ /services/ 301
+/service/matrimonial /services/ 301
+/service/matrimonial/ /services/ 301
+/service/mosque-development-2 /services/ 301
+/service/mosque-development-2/ /services/ 301
+/service/quran-memorization-2 /courses/arabic-insights/ 301
+/service/quran-memorization-2/ /courses/arabic-insights/ 301
+/service/special-child-care-2 /daura/ 301
+/service/special-child-care-2/ /daura/ 301
+/service /services/ 301
+/service/ /services/ 301
+/2025/01/27/daurah-tarjuma-quran-in-faisalabad-a-complete-journey-toward-understanding /guides/daura-tarjuma-quran-faisalabad/ 301
+/2025/01/27/daurah-tarjuma-quran-in-faisalabad-a-complete-journey-toward-understanding/ /guides/daura-tarjuma-quran-faisalabad/ 301
+/2025/05/15/arabic-language-course-in-faisalabad /guides/arabic-course-faisalabad/ 301
+/2025/05/15/arabic-language-course-in-faisalabad/ /guides/arabic-course-faisalabad/ 301
+/2026/02/05/best-quran-academy-in-faisalabad /guides/quran-academy-faisalabad/ 301
+/2026/02/05/best-quran-academy-in-faisalabad/ /guides/quran-academy-faisalabad/ 301
+
+/service/* /services/ 301
+/event/* /events/ 301
+/category/* / 301
+/tag/* / 301
+/author/* / 301
+/2025/* / 301
+/2026/* / 301
+/2024/* / 301
+/feed/* / 301
+/feed / 301
+/comments/* / 301
+/wp-admin/* / 301
+/wp-login.php / 301
+# Old static pages Google still holds (Search Console 404 list, 3 Dec 2026)
+/arabic-grammar/basic-level/* /arabic-grammar/ 301
+/misc-lectures/* /#watch 301
+/coming-soon-promo/* /events/ 301
+# Other WordPress leftovers Google or old shares may still hold (26 Nov 2026): old uploads, index.php, /home, the API
+/wp-content/* / 301
+/wp-includes/* / 301
+/wp-json/* / 301
+/xmlrpc.php / 301
+/index.php / 301
+/home / 301
+/home/ / 301
+# /courses/ has no page of its own (each course does): someone trimming a course address lands on the finder
+/courses /course-finder/ 301
+/courses/ /course-finder/ 301
+/sitemap_index.xml /sitemap.xml 301
+/page-sitemap.xml /sitemap.xml 301
+/post-sitemap.xml /sitemap.xml 301
+
+# Short links behind the QR codes on posters (scripts/build-qr.mjs, 17 Nov 2026). 302 so a code can be re-pointed later.
+/qr/ /links/#qr 301
+/qr /links/#qr 301
+/r/register /register/?utm_source=qr&utm_medium=poster 302
+/r/diploma /register/diploma-in-islamic-studies/?utm_source=qr&utm_medium=poster 302
+/r/arabic /register/arabic-insights/?utm_source=qr&utm_medium=poster 302
+/r/quranic /register/quranic-insights/?utm_source=qr&utm_medium=poster 302
+
+# Short links for social bios and posts (19 Nov 2026). Each lands on the home page tagged with where it was posted, so
+# the Sheet's Source column (registrations) and Events tab (WhatsApp taps) show which platform brought the visitor.
+/r/ig /?utm_source=instagram&utm_medium=social 302
+/r/yt /?utm_source=youtube&utm_medium=social 302
+/r/fb /?utm_source=facebook&utm_medium=social 302
+/r/tt /?utm_source=tiktok&utm_medium=social 302
+/r/wa /?utm_source=whatsapp&utm_medium=channel 302
+
+# RISE '26 (30 Nov 2026): one short link per place it is announced, so the Sheet's Source column shows where each came from.
+/r/decode-qr /decode-surah-as-sajdah/?utm_source=qr&utm_medium=poster&utm_campaign=decode 302
+/r/decode-wa /decode-surah-as-sajdah/?utm_source=whatsapp&utm_medium=channel&utm_campaign=decode 302
+/r/decode-ig /decode-surah-as-sajdah/?utm_source=instagram&utm_medium=social&utm_campaign=decode 302
+/r/decode-fb /decode-surah-as-sajdah/?utm_source=facebook&utm_medium=social&utm_campaign=decode 302
+/r/rise /rise/?utm_source=link&utm_medium=share&utm_campaign=rise26 302
+/r/rise-wa /rise/?utm_source=whatsapp&utm_medium=channel&utm_campaign=rise26 302
+/r/rise-ig /rise/?utm_source=instagram&utm_medium=social&utm_campaign=rise26 302
+/r/rise-fb /rise/?utm_source=facebook&utm_medium=social&utm_campaign=rise26 302
+/r/rise-yt /rise/?utm_source=youtube&utm_medium=social&utm_campaign=rise26 302
+/r/rise-qr /rise/?utm_source=qr&utm_medium=poster&utm_campaign=rise26 302
+/r/rise-meta-ads /rise/?utm_source=meta&utm_medium=paid&utm_campaign=rise-meta-ads 302
+
+# Questions That Matter (QTM), MYM By QA (7 Dec 2026): one short link per place it is announced, then the QR for the poster.
+/r/qtm /qtm/?utm_source=link&utm_medium=share&utm_campaign=qtm1 302
+/r/qtm-wa /qtm/?utm_source=whatsapp&utm_medium=channel&utm_campaign=qtm1 302
+/r/qtm-ig /qtm/?utm_source=instagram&utm_medium=social&utm_campaign=qtm1 302
+/r/qtm-fb /qtm/?utm_source=facebook&utm_medium=social&utm_campaign=qtm1 302
+/r/qtm-yt /qtm/?utm_source=youtube&utm_medium=social&utm_campaign=qtm1 302
+/r/qtm-qr /qtm/?utm_source=qr&utm_medium=poster&utm_campaign=qtm1 302
+
+# The Falcons switch is off (src/content/flags.ts): their page is gone, old links go home.
+/falcons / 302
+/falcons/ / 302
+/falcons/* / 302

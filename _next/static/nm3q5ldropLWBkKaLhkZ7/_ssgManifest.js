@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fask\u002F[slug]","\u002Fcourses\u002F[slug]","\u002Fgo\u002F[slug]","\u002Fguides\u002F[slug]","\u002Fquran\u002F[slug]","\u002Fregister\u002F[slug]","\u002Fword-by-word\u002F[n]","\u002Fword-by-word\u002F[n]\u002F[p]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

@@ -1,0 +1,31 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/44p3entq9_j2e.js"
+4:"/_next/static/chunks/3oou2lo9yn04q.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+b:"/_next/static/chunks/1hy4b_bl8ahvs.js"
+c:I[86169,["$3","$4","$b"],"default"]
+d:I[73679,["$3","$4","$b"],"default"]
+e:I[19201,["$3","$4","$b"],"default"]
+f:I[97367,["$3","$4"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$3","$4"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$3","$4"],"$15"]
+17:I[27201,["$3","$4"],"IconMark"]
+:HL["/_next/static/chunks/21iqz6dixhp32.css","style"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","section",null,{"className":"u2sP1G_hero _2fn9oG_urduHero","aria-labelledby":"fv-title","style":{"paddingBottom":20},"children":["$","div",null,{"className":"wrap","children":[["$","p",null,{"className":"u2sP1G_crumbs","children":[["$","a",null,{"href":"/","children":"Home"}],["$","span",null,{"children":"Translate your first verse"}]]}],["$","p",null,{"className":"_3DhGqa_draft","children":[["$","span",null,{"data-l":"en","children":"Our teachers are still checking this page"}],["$","span",null,{"data-l":"ur","lang":"ur","children":"ہمارے اساتذہ ابھی اس صفحے کی جانچ کر رہے ہیں"}]]}],["$","p",null,{"className":"kicker","children":[["$","span",null,{"data-l":"en","children":"About ten minutes · no Arabic needed"}],["$","span",null,{"data-l":"ur","lang":"ur","children":"تقریباً دس منٹ · عربی آنا ضروری نہیں"}]]}],["$","h1",null,{"id":"fv-title","className":"u2sP1G_h1","children":[["$","span",null,{"data-l":"en","children":["Translate your ",["$","em",null,{"children":"first verse."}]]}],["$","span",null,{"data-l":"ur","lang":"ur","dir":"rtl","children":["اپنی ",["$","em",null,{"children":"پہلی آیت"}]," کا ترجمہ کریں۔"]}]]}],["$","p",null,{"className":"u2sP1G_lede","data-l":"en","children":[5," small ideas, one at a time. Then a verse of the Quran, and you translate it yourself."]}],["$","p",null,{"className":"u2sP1G_lede","data-l":"ur","lang":"ur","dir":"rtl","children":[5," چھوٹے نکتے، ایک ایک کر کے۔ پھر قرآن کی ایک آیت، جس کا ترجمہ آپ خود کریں گے۔"]}]]}]}],["$","section",null,{"className":"sec","aria-label":"The lesson","style":{"paddingTop":0},"children":["$","div",null,{"className":"wrap","children":[["$","div",null,{"style":{"display":"flex","justifyContent":"flex-end","flexWrap":"wrap","gap":10,"marginBottom":14},"children":[["$","$Lc",null,{}],["$","$Ld",null,{}]]}],["$","$Le",null,{}]]}]}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/21iqz6dixhp32.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1hy4b_bl8ahvs.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$9"}}]]
+1:[["children",{"s":"first-verse","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#e8e0d1","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#15110c","media":"(prefers-color-scheme: dark)"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Translate your first verse of the Quran | Quran Academy Faisalabad"}],["$","meta","1",{"name":"description","content":"A ten-minute lesson: five small ideas of Quranic Arabic, then you translate a verse of the Quran yourself. No Arabic needed to begin."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"canonical","href":"https://www.khuddam-ul-quran.com/first-verse/"}],["$","meta","4",{"property":"og:title","content":"Translate your first verse of the Quran | Quran Academy Faisalabad"}],["$","meta","5",{"property":"og:description","content":"A ten-minute lesson: five small ideas of Quranic Arabic, then you translate a verse of the Quran yourself. No Arabic needed to begin."}],["$","meta","6",{"property":"og:site_name","content":"Quran Academy Faisalabad"}],["$","meta","7",{"property":"og:locale","content":"en_PK"}],["$","meta","8",{"property":"og:image","content":"https://www.khuddam-ul-quran.com/og/home.jpg"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"Quran Academy Faisalabad"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Translate your first verse of the Quran | Quran Academy Faisalabad"}],["$","meta","15",{"name":"twitter:description","content":"A ten-minute lesson: five small ideas of Quranic Arabic, then you translate a verse of the Quran yourself. No Arabic needed to begin."}],["$","meta","16",{"name":"twitter:image","content":"https://www.khuddam-ul-quran.com/og/home.jpg"}],["$","meta","17",{"name":"twitter:image:alt","content":"Quran Academy Faisalabad"}],["$","meta","18",{"name":"twitter:image:width","content":"1200"}],["$","meta","19",{"name":"twitter:image:height","content":"630"}],["$","link","20",{"rel":"icon","href":"/favicon.ico?favicon.11vudm7da6y-q.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","21",{"rel":"icon","href":"/icon.png?icon.042zdt5umzrez.png","sizes":"192x192","type":"image/png"}],["$","link","22",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.1r1p1m9_wfxan.png","sizes":"180x180","type":"image/png"}],["$","$L17","23",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":null,"s":"$9"}},"a":"$@19","u":"$@1a","b":"nm3q5ldropLWBkKaLhkZ7"}
+11:null
+1a:true
+9:300
+9:C
+19:0
+7:"$undefined"
+18:"$undefined"
+12:"$undefined"

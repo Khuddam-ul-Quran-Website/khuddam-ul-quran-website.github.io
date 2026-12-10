@@ -1,0 +1,10 @@
+:HL["/_next/static/chunks/0a0qw_o0ko3n4.css","style"]
+:HL["/_next/static/chunks/12k86cdt8mg7x.css","style"]
+:HL["/_next/static/media/05138e726fce6c74-s.p.1vembhq-bewbt.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/4a0b7dd978568ff2-s.p.3fofz6dws3mg0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/3lx0xpt2gscuy.css","style"]
+:HL["/_next/static/chunks/3f7yjp4x6k-fh.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"quranic-insights","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"go","h":64,"c":"$Q2"}]]
+0:{"b":"nm3q5ldropLWBkKaLhkZ7","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
