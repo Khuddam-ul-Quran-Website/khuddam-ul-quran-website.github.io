@@ -1,0 +1,1 @@
+function e(e){if(!e||typeof window>`u`)return;let t=e.getBoundingClientRect(),n=window.innerHeight;if(t.top>=112&&t.bottom<=n-8)return;let r=window.matchMedia(`(prefers-reduced-motion: reduce)`).matches,i=t.height<=n-120-16?t.top+window.scrollY-(n-t.height)/2:t.top+window.scrollY-120;window.scrollTo({top:Math.max(0,i),behavior:r?`auto`:`smooth`})}export{e as t};

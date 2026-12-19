@@ -1,0 +1,1 @@
+import e from"./Magnet.CVMM6rpq.js";import{t}from"./jsx-runtime.DeJmsdMv.js";var n=t();function r({children:t}){return(0,n.jsx)(e,{padding:70,magnetStrength:4,maxOffset:14,wrapperClassName:`magnetWrap`,innerClassName:`magnetIn`,children:t})}export{r as default};

@@ -1,0 +1,1 @@
+import e from"./Masonry.QskqiMXq.js";import{t}from"./jsx-runtime.DeJmsdMv.js";var n=t();function r({items:t}){return(0,n.jsx)(e,{items:t,columns:`auto`,columnWidth:260,gap:12,radius:14,animateFrom:`bottom`,blurToFocus:!0,revealOnScroll:!0,hoverEffect:`zoom`,focusOnHover:!0,captions:`hover`,lightbox:!0})}export{r as default};

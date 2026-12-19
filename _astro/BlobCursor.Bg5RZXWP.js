@@ -1,0 +1,93 @@
+import{r as e}from"./rolldown-runtime.BLXQ4ufn.js";import{t}from"./react.DCcXTWyA.js";import{A as n,C as r,D as i,O as a,S as o,T as s,_ as c,b as l,c as u,d,f,g as p,h as m,k as h,l as g,m as _,n as v,o as y,p as b,r as x,s as S,t as C,u as w,w as ee,y as T}from"./three.module.B1yWyb5m.js";import{t as E}from"./jsx-runtime.DeJmsdMv.js";var D=e(t(),1),te=class extends s{constructor(){super(),this.name=`RoomEnvironment`,this.position.y=-3.5;let e=new x;e.deleteAttribute(`uv`);let t=new m({side:1}),n=new m,r=new l(0xffffff,900,28,2);r.position.set(.418,16.199,.3),this.add(r);let i=new w(e,t);i.position.set(-.757,13.219,.717),i.scale.set(31.713,28.305,28.591),this.add(i);let a=new u(e,n,6),o=new p;o.position.set(-10.906,2.009,1.846),o.rotation.set(0,-.195,0),o.scale.set(2.328,7.905,4.651),o.updateMatrix(),a.setMatrixAt(0,o.matrix),o.position.set(-5.607,-.754,-.758),o.rotation.set(0,.994,0),o.scale.set(1.97,1.534,3.955),o.updateMatrix(),a.setMatrixAt(1,o.matrix),o.position.set(6.167,.857,7.803),o.rotation.set(0,.561,0),o.scale.set(3.927,6.285,3.687),o.updateMatrix(),a.setMatrixAt(2,o.matrix),o.position.set(-2.017,.018,6.124),o.rotation.set(0,.333,0),o.scale.set(2.002,4.566,2.064),o.updateMatrix(),a.setMatrixAt(3,o.matrix),o.position.set(2.291,-.756,-2.621),o.rotation.set(0,-.286,0),o.scale.set(1.546,1.552,1.496),o.updateMatrix(),a.setMatrixAt(4,o.matrix),o.position.set(-2.193,-.369,-5.547),o.rotation.set(0,.516,0),o.scale.set(3.875,3.487,2.986),o.updateMatrix(),a.setMatrixAt(5,o.matrix),this.add(a);let s=new w(e,O(50));s.position.set(-16.116,14.37,8.208),s.scale.set(.1,2.428,2.739),this.add(s);let c=new w(e,O(50));c.position.set(-16.109,18.021,-8.207),c.scale.set(.1,2.425,2.751),this.add(c);let d=new w(e,O(17));d.position.set(14.904,12.198,-1.832),d.scale.set(.15,4.265,6.331),this.add(d);let f=new w(e,O(43));f.position.set(-.462,8.89,14.52),f.scale.set(4.38,5.441,.088),this.add(f);let h=new w(e,O(20));h.position.set(3.235,11.486,-12.541),h.scale.set(2.5,2,.1),this.add(h);let g=new w(e,O(100));g.position.set(0,20,0),g.scale.set(1,.1,1),this.add(g)}dispose(){let e=new Set;this.traverse(t=>{t.isMesh&&(e.add(t.geometry),e.add(t.material))});for(let t of e)t.dispose()}};function O(e){return new b({color:0,emissive:0xffffff,emissiveIntensity:e})}var ne=E(),k=8,re=.7,ie=.6,ae=16,oe=96,A=48,se=30,j=[`chrome`,`jelly`,`pearl`,`ink`],ce=[`normal`,`difference`,`exclusion`,`multiply`,`screen`,`overlay`],le=`a, button, input, select, textarea, label, summary, [role="button"], [data-blob-grow]`,M=`
+#define BLOB_MAX ${A}
+uniform vec4 blobSeg[BLOB_MAX];
+uniform vec4 blobInfo[BLOB_MAX];
+uniform int blobCount;
+uniform int blobHeadEnd;
+uniform int blobTubeEnd;
+uniform float blobJoin;
+uniform float blobLift;
+uniform float blobTop;
+uniform float blobRef;
+uniform vec2 blobDepth;
+varying vec2 vBlobSpot;
+
+vec4 blobPart(vec2 p, int i, float z) {
+  vec4 seg = blobSeg[i];
+  vec2 r = blobInfo[i].xy;
+  vec2 axis = seg.zw - seg.xy;
+  float len = length(axis);
+  if (len <= abs(r.x - r.y) + 0.001) {
+    vec2 d = p - (r.x >= r.y ? seg.xy : seg.zw);
+    float dist = max(sqrt(dot(d, d) + z * z), 0.0001);
+    return vec4(dist - max(r.x, r.y), vec3(d, z) / dist);
+  }
+  vec2 dir = axis / len;
+  vec2 rel = p - seg.xy;
+  float u = dot(rel, dir);
+  vec2 side = rel - dir * u;
+  float w = sqrt(dot(side, side) + z * z);
+  float b = (r.x - r.y) / len;
+  float a = sqrt(1.0 - b * b);
+  float along = a * u - b * w;
+  vec3 f = vec3(a * w + b * u - r.x, a, b);
+  if (along < 0.0) {
+    float d = max(sqrt(w * w + u * u), 0.0001);
+    f = vec3(d - r.x, w / d, u / d);
+  } else if (along > a * len) {
+    float d = max(sqrt(w * w + (u - len) * (u - len)), 0.0001);
+    f = vec3(d - r.y, w / d, (u - len) / d);
+  }
+  return vec4(f.x, vec3(dir * f.z, 0.0) + vec3(side, z) / max(w, 0.0001) * f.y);
+}
+
+vec4 blobSmooth(vec4 a, vec4 b, float k) {
+  float h = k > 0.0 ? max(k - abs(a.x - b.x), 0.0) / k : 0.0;
+  float weight = b.x < a.x ? 1.0 - 0.5 * h * h : 0.5 * h * h;
+  return vec4(min(a.x, b.x) - h * h * h * k / 6.0, mix(a.yzw, b.yzw, weight));
+}
+
+vec4 blobShape(vec2 p, float z) {
+  vec4 body = blobPart(p, 0, z);
+  for (int i = 1; i < BLOB_MAX; i++) {
+    if (i >= blobHeadEnd) break;
+    body = blobSmooth(body, blobPart(p, i, z), blobInfo[i].z);
+  }
+  if (blobTubeEnd > blobHeadEnd) {
+    vec4 tube = blobPart(p, blobHeadEnd, z);
+    for (int i = blobHeadEnd + 1; i < BLOB_MAX; i++) {
+      if (i >= blobTubeEnd) break;
+      tube = blobSmooth(tube, blobPart(p, i, z), blobInfo[i].z);
+    }
+    body = blobSmooth(body, tube, blobJoin);
+  }
+  for (int i = blobTubeEnd; i < BLOB_MAX; i++) {
+    if (i >= blobCount) break;
+    body = blobSmooth(body, blobPart(p, i, z), blobInfo[i].z);
+  }
+  return body;
+}
+`,ue=`
+  vec4 blobBase = blobShape(vBlobSpot, 0.0);
+  float blobAlpha = clamp(0.5 - blobBase.x / max(fwidth(blobBase.x), 0.0001), 0.0, 1.0);
+  if (blobAlpha <= 0.0) discard;
+  float blobLow = 0.0;
+  float blobHigh = blobTop;
+  float blobZ = min(sqrt(max(-blobBase.x, 0.0) * max(2.0 * blobRef + blobBase.x, 0.0)), blobTop);
+  for (int k = 0; k < 8; k++) {
+    vec4 blobTry = blobShape(vBlobSpot, blobZ);
+    if (blobTry.x > 0.0) blobHigh = blobZ;
+    else blobLow = blobZ;
+    float blobNext = blobZ - blobTry.x / max(blobTry.w, 0.0001);
+    blobZ = blobNext > blobLow && blobNext < blobHigh ? blobNext : 0.5 * (blobLow + blobHigh);
+  }
+  vec4 blobAt = blobShape(vBlobSpot, blobZ);
+  vec3 blobNormal = normalize(vec3(blobAt.yz, blobAt.w / blobLift));
+  gl_FragDepth = blobDepth.x - blobDepth.y * blobZ * blobLift;
+`,N=`
+  float faceDirection = 1.0;
+  vec3 normal = normalize((viewMatrix * vec4(blobNormal, 0.0)).xyz);
+  vec3 nonPerturbedNormal = normal;
+`,de=(e,t,n)=>{Object.assign(e.uniforms,t),e.vertexShader=e.vertexShader.replace(`void main() {`,`varying vec2 vBlobSpot;
+void main() {`).replace(`#include <project_vertex>`,`#include <project_vertex>
+	vBlobSpot = (modelMatrix * vec4(transformed, 1.0)).xy;`),e.fragmentShader=e.fragmentShader.replace(`void main() {`,`${M}\nvoid main() {\n${n}`).replace(`vec4 diffuseColor = vec4( diffuse, opacity );`,`vec4 diffuseColor = vec4( diffuse, opacity * blobAlpha );`).replace(`#include <normal_fragment_begin>`,N)},P=(e,t,n)=>Math.min(n,Math.max(t,e)),F=(e,t,n)=>e+(t-e)*n,fe=()=>({x:0,y:0,vx:0,vy:0,size:0}),I=({material:e=`chrome`,color:t=`#3B82F6`,size:l=140,morph:p=0,morphSpeed:m=.4,depth:b=1,trail:x=16,lag:E=.55,goo:O=1,stretch:A=.6,wobble:M=1,drip:N=0,splash:I=!0,splashCount:L=6,splashSpeed:pe=.5,splashSize:R=.5,splashGravity:me=0,regrow:he=.5,shine:ge=1,shadow:_e=!1,blend:z=`normal`,hideCursor:ve=!0,className:B=``,style:V})=>{let ye=(0,D.useRef)(null),H=(0,D.useRef)(null),be=(0,D.useRef)(null);return H.current={material:j.includes(e)?e:`chrome`,color:t,size:P(l,12,400),morph:P(p,0,1),morphSpeed:P(m,0,1),depth:P(b,0,1),trail:P(Math.round(x),0,ae),lag:P(E,0,1),goo:P(O,0,1),stretch:P(A,0,1),wobble:P(M,0,1),drip:P(N,0,1),splash:I,splashCount:P(Math.round(L),1,32),splashSpeed:P(pe,0,1),splashSize:P(R,0,1),splashGravity:P(me,0,1),regrow:P(he,0,1),shine:P(ge,0,1),shadow:_e,blend:ce.includes(z)?z:`normal`,hideCursor:ve},(0,D.useEffect)(()=>{be.current?.()}),(0,D.useEffect)(()=>{let e=ye.current;if(!e)return;let t;try{t=new v({alpha:!0,antialias:!0,premultipliedAlpha:!0})}catch{return}t.setClearColor(0,0),t.outputColorSpace=ee,t.toneMapping=4,t.toneMappingExposure=1,t.shadowMap.enabled=!0,t.shadowMap.type=3,t.shadowMap.autoUpdate=!0;let l=t.domElement;l.className=`blob-cursor-canvas`,l.setAttribute(`aria-hidden`,`true`),e.appendChild(l);let p=new s,m=new C(t),b=new te,x=m.fromScene(b,.03);m.dispose(),p.environment=x.texture,p.environmentRotation.set(-.9,.35,0);let E=new c(-1,1,1,-1,1,6e3);E.position.set(0,0,2e3);let D=new S(0xffffff,1.4);D.castShadow=!0,D.shadow.mapSize.set(2048,2048),D.shadow.radius=14,D.shadow.blurSamples=20,D.shadow.bias=-4e-4,p.add(D,D.target);let O={blobSeg:{value:new Float32Array(192)},blobInfo:{value:new Float32Array(192)},blobCount:{value:0},blobHeadEnd:{value:0},blobTubeEnd:{value:0},blobJoin:{value:0},blobLift:{value:1},blobTop:{value:1},blobRef:{value:1},blobDepth:{value:new h((E.position.z-E.near)/(E.far-E.near),1/(E.far-E.near))}},ne=e=>de(e,O,ue),A=new _({transparent:!0}),j=new d({transparent:!0});A.onBeforeCompile=ne,j.onBeforeCompile=ne;let ce=new f({depthPacking:r});ce.onBeforeCompile=e=>de(e,O,`if (blobShape(vBlobSpot, 0.0).x > 0.0) discard;`);let M=new _,N=new d,I=new w(new T(1,1),A);I.castShadow=!0,I.frustumCulled=!1,I.customDepthMaterial=ce,p.add(I);let L=new w(new T(1,1),new i({opacity:.22}));L.receiveShadow=!0,p.add(L);let pe=new a(1,32,24),R=new u(pe,M,oe);R.castShadow=!0,R.frustumCulled=!1,R.count=0,p.add(R);let me=new g,he=new o,ge=new n,_e=new n(1,0,0),z=new n,ve=new n,B=window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches??!1,V={width:1,height:1},U={x:0,y:0,inside:!1,down:!1,hover:!1,seen:!1},W=fe(),G=Array.from({length:k},(e,t)=>({...fe(),spread:t/7,angle:t/k*Math.PI*2,shape:0,tx:0,ty:0,grow:1})),K=Array.from({length:ae},fe),q=[],J={value:0,velocity:0},Y={value:1,wait:0},xe=Array.from({length:4},()=>Math.random()*Math.PI*2),X=Math.random()*60,Se=0,Z=0,Ce=0,we=!0,Q=null,Te=0,Ee=!1,De=()=>{V.width=Math.max(1,e.clientWidth),V.height=Math.max(1,e.clientHeight),t.setPixelRatio(Math.min(window.devicePixelRatio||1,2)),t.setSize(V.width,V.height,!1),E.left=-V.width/2,E.right=V.width/2,E.top=V.height/2,E.bottom=-V.height/2,E.updateProjectionMatrix();let n=Math.max(V.width,V.height)*.75,r=D.shadow.camera;r.left=-n,r.right=n,r.top=n,r.bottom=-n,r.near=1,r.far=n*6,r.updateProjectionMatrix(),L.scale.set(V.width*1.5,V.height*1.5,1)},Oe=()=>{Ee=!0,$()},ke=()=>{let t=H.current,n=new y;try{n.set(t.color)}catch{n.set(`#ffffff`)}for(let e of[A,M])e.color.copy(n),e.metalness=0,e.roughness=.2,e.clearcoat=0,e.clearcoatRoughness=0,e.iridescence=0,e.envMapIntensity=1,t.material===`chrome`?(e.metalness=1,e.roughness=F(.3,.04,t.shine),e.envMapIntensity=F(.9,1.3,t.shine)):t.material===`jelly`?(e.roughness=F(.5,.18,t.shine),e.clearcoat=1,e.clearcoatRoughness=F(.25,.02,t.shine),e.envMapIntensity=F(.5,.9,t.shine)):t.material===`pearl`&&(e.metalness=.35,e.roughness=F(.4,.1,t.shine),e.clearcoat=1,e.clearcoatRoughness=.05,e.iridescence=1,e.iridescenceIOR=1.75,e.iridescenceThicknessRange=[240,820],e.envMapIntensity=1.15),e.needsUpdate=!0;j.color.copy(n),N.color.copy(n);let r=t.material===`ink`;I.material=r?j:A,R.material=r?N:M,L.material.opacity=.22,e.style.mixBlendMode=t.blend;let i=e.parentElement;if(t.hideCursor&&i&&!Q){let e=i.style.cursor;i.style.cursor=`none`,Q=()=>{i.style.cursor=e}}else!t.hideCursor&&Q&&(Q(),Q=null);$()},Ae=(e,t)=>{for(let n of[W,...G,...K])n.x=e,n.y=t,n.vx=0,n.vy=0},je=t=>{let n=e.getBoundingClientRect(),r=t.clientX-n.left,i=t.clientY-n.top;return{x:r,y:i,inside:r>=0&&i>=0&&r<=n.width&&i<=n.height}},Me=e=>{if(e.pointerType===`touch`&&!U.down)return;let t=je(e);t.inside&&(!U.inside||!U.seen)&&J.value<.05&&Ae(t.x,t.y),U.x=t.x,U.y=t.y,U.inside=t.inside,U.seen=!0;let n=e.target instanceof Element?e.target:null;U.hover=t.inside&&!!n?.closest(le),$()},Ne=()=>{let e=H.current,t=e.size/2*Math.cbrt(Y.value);for(let n of G){let r=Math.random()*Math.PI*2,i=t*F(4,9,Math.random())*F(.6,1.2,e.wobble);n.vx+=Math.cos(r)*i,n.vy+=Math.sin(r)*i}if(!e.splash)return;let n=F(.12,.42,e.splashSize),r=F(320,1600,e.splashSpeed),i=Math.random()*Math.PI*2,a=[],o=0;for(let s=0;s<e.splashCount;s++){let c=i+s/e.splashCount*Math.PI*2+(Math.random()-.5)*(Math.PI/e.splashCount),l=Math.random(),u=r*F(1.3,.75,l)*F(.85,1.15,Math.random()),d=e.size/2*n*F(.65,1.3,l),f=Math.cos(c)*u+W.vx*.4,p=Math.sin(c)*u+W.vy*.4;o+=(d/(e.size/2))**3,a.push({x:W.x+Math.cos(c)*t*.35,y:W.y+Math.sin(c)*t*.35,vx:f,vy:p,cx:f*.45,cy:p*.45,r:d,share:0,age:0,life:se,drag:.6,free:!1,sink:-1})}let s=Y.value;Y.value=Math.max(.2,s-P(o*2.4,.25,.7)),Y.wait=.28;for(let t of a)t.share=(s-Y.value)*(t.r/(e.size/2))**3/o,q.length>=oe&&q.shift(),q.push(t)},Pe=e=>{let t=je(e);t.inside&&(e.pointerType===`touch`&&J.value<.05&&Ae(t.x,t.y),U.x=t.x,U.y=t.y,U.inside=!0,U.seen=!0,U.down=!0,J.velocity-=2,B||Ne(),$())},Fe=e=>{U.down&&(U.down=!1,J.velocity+=1.2,e.pointerType===`touch`&&(U.inside=!1),$())},Ie=e=>{e.relatedTarget||(U.inside=!1,U.down=!1,$())},Le=()=>{U.inside=!1,U.down=!1,$()},Re=(e,t,n,r,i,a,o=0,s=0)=>{e.vx+=((t-e.x)*r-(e.vx-o)*i)*a,e.vy+=((n-e.y)*r-(e.vy-s)*i)*a,e.x+=e.vx*a,e.y+=e.vy*a},ze=e=>{let t=H.current,n=t.size/2,r=Math.max(1,Math.ceil(e/(1/240))),i=e/r,a=B?2400:F(1200,160,t.lag),o=F(900,260,t.lag),s=F(3e4,1500,t.stretch),c=2*Math.sqrt(s)*F(.95,.65,t.wobble),l=F(.95,.4,t.wobble),u=U.inside&&U.seen,d=u?U.down?.86:U.hover?1.3:1:0;B||(X+=e*4*t.morphSpeed**1.5);let f=t.morph*(.6+.4*Math.sin(X*.71+xe[0])),p=X*.23+xe[1],m=t.morph*.8*(.5+.5*Math.sin(X*.53+xe[2])),h=xe[3]-X*.17,g=0;for(let e of G)e.shape=f*Math.cos(2*(e.angle-p))+m*Math.cos(3*(e.angle-h)),g+=e.shape*e.shape/k;let _=1/(1+.3*g);for(let e of G){let t=n*P(.14+.75*e.shape,0,.8)*_;e.tx=Math.cos(e.angle)*t,e.ty=Math.sin(e.angle)*t,e.grow=(1+.35*e.shape)*_}for(let e=0;e<r;e++){Re(W,U.x,U.y,a,2*Math.sqrt(a)*.9,i);for(let e of G){let t=o*F(1.3,.7,e.spread);Re(e,W.x+e.tx,W.y+e.ty,t,2*Math.sqrt(t)*l,i,W.vx,W.vy)}for(let e=0;e<t.trail;e++){let t=e>0?K[e-1]:W;Re(K[e],t.x,t.y,s,c,i)}let e=t.splashGravity*2200,n=1-Math.exp(-18*i);for(let t of q){if(t.age+=i,t.sink>=0){let e=Math.min(1,t.sink+i/.14);Y.value=Math.min(1.35,Y.value+t.share*(e-t.sink)),t.sink=e,t.x+=(W.x-t.x)*n,t.y+=(W.y-t.y)*n;continue}let r=Math.exp(-t.drag*i);t.vx=t.cx+(t.vx-t.cx)*r,t.vy=t.cy+(t.vy-t.cy)*r+e*i,t.x+=t.vx*i,t.y+=t.vy*i}J.velocity+=((d-J.value)*300-J.velocity*2*Math.sqrt(300)*F(.8,.38,t.wobble))*i,J.value+=J.velocity*i,J.value<0&&(J.value=0,J.velocity=Math.max(0,J.velocity))}let v=n*Math.max(J.value,0)*Math.cbrt(Y.value),y=(e,t)=>t.some(t=>t.size>0&&Math.hypot(e.x-t.x,e.y-t.y)<t.size+e.r*.9),b=t.trail>0?K[t.trail-1]:G[7],x=Math.hypot(W.vx,W.vy);for(u&&!B&&(Se+=e*t.drip*26*P((x-600)/1800,0,1));Se>=1;){--Se;let e=n*F(.07,.17,Math.random());if(Math.hypot(b.x-W.x,b.y-W.y)<v+e*2)continue;let t=(e/n)**3*2.4;Y.value=Math.max(.2,Y.value-t),q.length>=oe&&q.shift(),q.push({x:b.x+(Math.random()-.5)*e,y:b.y+(Math.random()-.5)*e,vx:b.vx*.2,vy:b.vy*.2,cx:0,cy:0,r:e,share:t,age:0,life:F(2.5,4,Math.random()),drag:9,free:!0,sink:-1})}for(let e=q.length-1;e>=0;e--){let t=q[e];if(t.free&&t.sink<0&&t.age>.3&&J.value>.05&&(y(t,G)||y(t,K))){t.sink=0;let e=Math.min(.5,t.share*4);for(let n of G)n.vx+=(t.vx-W.vx)*e,n.vy+=(t.vy-W.vy)*e}let n=t.r*3;(t.x<-n||t.y<-n||t.x>V.width+n||t.y>V.height+n||t.sink>=1||t.age>t.life)&&q.splice(e,1)}Y.wait>0?Y.wait-=e:Y.value+=(1-Y.value)*(1-Math.exp(-e*F(.9,6,t.regrow)))},Be=()=>{let e=H.current,t=e.size/2*Math.max(J.value,0)*Math.cbrt(Y.value),n=t>=.5,r=t*F(.3,.9,e.goo),i=t+r,a=F(.3,1,e.depth),o=40-e.trail,s=[],c=[];R.count=0;for(let e of G)e.size=0;for(let e of K)e.size=0;for(let s of q){let l=Math.hypot(s.x-W.x,s.y-W.y),u=s.free||!n?1:P((l-t*.55)/(t*.6),0,1),d=Math.min(u*u*(3-2*u),s.age/.06,(s.life-s.age)/.9),f=s.r*d*(s.sink<0?1:Math.cbrt(1-s.sink));if(f<.6)continue;if(n&&c.length<o&&(s.sink>=0||!s.free&&l<i+f)){let e=s.sink>=0?0:P((l-t*.6)/(i+f-t*.6),0,1);c.push([s.x,s.y,s.x,s.y,f,f,Math.min(r,f*1.2)*(1-e*e*(3-2*e))]);continue}if(s.free=!0,R.count>=oe)continue;let p=Math.hypot(s.vx,s.vy),m=n?P((l-i-f)/(f*2),0,1):1,h=1+Math.min(p/2600,.6)*e.stretch*m;ge.set(s.vx,-s.vy,0),p>1?he.setFromUnitVectors(_e,ge.normalize()):he.identity(),z.set(s.x-V.width/2,V.height/2-s.y,0),ve.set(f*h,f/Math.sqrt(h),f/Math.sqrt(h)*a),me.compose(z,he,ve),R.setMatrixAt(R.count,me),R.count++}R.instanceMatrix.needsUpdate=!0;let l=-(e.size/2)*.9*a;if(L.position.set(0,0,l),D.target.position.set(0,0,l),D.position.set(-.42,.5,.76).multiplyScalar(Math.max(V.width,V.height)*2),!n)return{blob:!1,spray:R.count>0};for(let e of G){let n=t*re*e.grow;e.size=n+t*.3,s.push([e.x,e.y,e.x,e.y,n,n,t*ie])}let u=[W,...K.slice(0,e.trail)],d=[0];for(let e=1;e<u.length;e++)d.push(d[e-1]+Math.hypot(u[e].x-u[e-1].x,u[e].y-u[e-1].y));let f=d[d.length-1],p=P(f/t,0,1),m=t*F(.6,.95,p*p*(3-2*p)),h=F(.75,1.6,P(f/(t*6),0,1)),g=e=>F(t*.1,m,(1-e)**h),_=e=>{let t=1;for(;t<d.length-1&&d[t]<e;)t++;let n=d[t]-d[t-1],r=n>0?P((e-d[t-1])/n,0,1):0;return[F(u[t-1].x,u[t].x,r),F(u[t-1].y,u[t].y,r)]};for(let t=0;t<e.trail;t++)K[t].size=g(f>0?d[t+1]/f:1);let v=[W.x,W.y];for(let n=1;n<=e.trail;n++){let r=_(f*n/e.trail);s.push([v[0],v[1],r[0],r[1],g((n-1)/e.trail),g(n/e.trail),t*.06]),v=r}s.push(...c);let y=O.blobSeg.value,b=O.blobInfo.value,x=1/0,S=1/0,C=-1/0,w=-1/0,ee=t*F(.2,.6,e.goo),T=ee;return s.forEach(([e,t,n,r,i,a,o],s)=>{let c=e-V.width/2,l=V.height/2-t,u=n-V.width/2,d=V.height/2-r,f=Math.max(i,a)+o;y.set([c,l,u,d],s*4),b.set([i,a,o,0],s*4),x=Math.min(x,c-f,u-f),C=Math.max(C,c+f,u+f),S=Math.min(S,l-f,d-f),w=Math.max(w,l+f,d+f),T=Math.max(T,f)}),O.blobCount.value=s.length,O.blobHeadEnd.value=k,O.blobTubeEnd.value=k+e.trail,O.blobJoin.value=ee,O.blobTop.value=T,O.blobRef.value=t,O.blobLift.value=a,I.position.set((x+C)/2,(S+w)/2,0),I.scale.set(C-x+4,w-S+4,1),{blob:!0,spray:R.count>0}},Ve=e=>{if(Z=0,Ee&&(Ee=!1,De()),!we)return;let n=Math.min(1/30,Math.max(1/240,(e-Ce)/1e3));Ce=e,ze(n);let r=Be(),i=r.blob||r.spray;I.visible=r.blob,R.visible=r.spray,L.visible=i&&H.current.shadow,t.render(p,E);let a=Math.hypot(W.vx,W.vy)+Math.abs(J.velocity)*40+q.length*100+Math.abs(1-Y.value)*400;for(let e of G)a+=Math.hypot(e.vx,e.vy);for(let e=0;e<H.current.trail;e++)a+=Math.hypot(K[e].vx,K[e].vy);let o=U.inside&&H.current.morph>0&&H.current.morphSpeed>0&&!B;Te=a>1.5||o?0:Te+n,(i||U.inside)&&(Te>.4||(Z=requestAnimationFrame(Ve)))};function $(){!Z&&we&&(Te=0,Ce=performance.now(),Z=requestAnimationFrame(Ve))}let He=new ResizeObserver(Oe);return He.observe(e),window.addEventListener(`pointermove`,Me,{passive:!0}),window.addEventListener(`pointerdown`,Pe,{passive:!0}),window.addEventListener(`pointerup`,Fe,{passive:!0}),window.addEventListener(`pointercancel`,Fe,{passive:!0}),document.addEventListener(`pointerout`,Ie),window.addEventListener(`blur`,Le),be.current=ke,Oe(),ke(),()=>{we=!1,cancelAnimationFrame(Z),be.current=null,Q?.(),He.disconnect(),window.removeEventListener(`pointermove`,Me),window.removeEventListener(`pointerdown`,Pe),window.removeEventListener(`pointerup`,Fe),window.removeEventListener(`pointercancel`,Fe),document.removeEventListener(`pointerout`,Ie),window.removeEventListener(`blur`,Le),I.geometry.dispose(),A.dispose(),j.dispose(),ce.dispose(),pe.dispose(),R.dispose(),M.dispose(),N.dispose(),L.geometry.dispose(),L.material.dispose(),x.dispose(),t.dispose(),l.parentNode&&l.parentNode.removeChild(l)}},[]),(0,ne.jsx)(`div`,{ref:ye,className:`blob-cursor ${B}`.trim(),style:V})};export{I as default};

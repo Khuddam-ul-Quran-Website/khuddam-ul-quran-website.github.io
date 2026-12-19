@@ -1,0 +1,14 @@
+# The preview's noindex is added by scripts/deploy-preview.sh, so the real build can never ship with it (24 Nov 2026).
+
+# Security headers (feature 3, 15 Nov 2026). Keep these at launch.
+# The CSP ran as Report-Only first; enforced from 24 Nov 2026 after a clean run (every page type, enforced in a test browser,
+# locally and on the preview, with the form's Turnstile and Cloudflare's scripts: no violations). To loosen it for a test,
+# rename the header back to Content-Security-Policy-Report-Only.
+# 'unsafe-inline' is needed for Next.js's inline bootstrap scripts and the theme script in layout.tsx (static export, no nonces).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; frame-ancestors 'self'; upgrade-insecure-requests
