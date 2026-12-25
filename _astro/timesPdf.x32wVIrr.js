@@ -1,0 +1,1 @@
+var e=[`january`,`february`,`march`,`april`,`may`,`june`,`july`,`august`,`september`,`october`,`november`,`december`],t=t=>`/times/prayer-times-faisalabad-${e[t]}.pdf`,n=`/times/ramzan-calendar-faisalabad.pdf`,r=`/times/ramzan-calendar-faisalabad.jpg`;export{n,t as r,r as t};

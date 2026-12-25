@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime.DeJmsdMv.js";var t=e();function n({className:e=`star`}){return(0,t.jsx)(`svg`,{className:e,viewBox:`0 0 24 24`,"aria-hidden":`true`,focusable:`false`,children:(0,t.jsx)(`path`,{fill:`currentColor`,d:`M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z`})})}export{n as t};
