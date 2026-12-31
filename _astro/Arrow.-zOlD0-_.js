@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime.DeJmsdMv.js";var t=e();function n({dir:e}){return(0,t.jsx)(`svg`,{width:`18`,height:`18`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.75`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,style:{display:`block`},children:(0,t.jsx)(`path`,{d:e===`prev`?`M15 5 8 12l7 7`:`M9 5l7 7-7 7`})})}export{n as t};

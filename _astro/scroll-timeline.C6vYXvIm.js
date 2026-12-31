@@ -1,0 +1,1 @@
+import{J as e}from"./observers.0gLqu1oE.js";var t=e(()=>window.ScrollTimeline!==void 0,`scrollTimeline`),n=e(()=>window.ViewTimeline!==void 0,`viewTimeline`);export{n,t};
